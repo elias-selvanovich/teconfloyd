@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* Classic Pink Floyd Neon Preset (default fallback & revert target) */
+:root,
+[data-theme="classic"] {
+  --color-accent-rgb: 255 0 255;       /* classic neon magenta */
+  --color-accent-hover-rgb: 255 77 255; /* brighter neon magenta hover */
+  --color-accent-dark-rgb: 204 0 204;   /* deeper neon magenta shade */
+  --color-accent: rgb(var(--color-accent-rgb));
+  --glow-neon-1: 1;
+  --glow-neon-2: 1;
+  --glow-neon-3: 1;
+}
+
+/* Animals 50th Anniversary Industrial Brick Red Preset */
+[data-theme="animals"] {
+  --color-accent-rgb: 209 73 63;       /* #D1493F */
+  --color-accent-hover-rgb: 224 93 83;  /* #E05D53 — brighter hover accent */
+  --color-accent-dark-rgb: 168 54 46;   /* #A8362E — deeper industrial shade */
+  --color-accent: rgb(var(--color-accent-rgb));
+  /* Softer, warmer industrial ember falloff vs. saturated neon */
+  --glow-neon-1: 0.9;
+  --glow-neon-2: 0.5;
+  --glow-neon-3: 0.25;
+}
+
 body {
   background-color: #000;
   color: #fff;
