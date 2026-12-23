@@ -7,18 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Un rosa neón potente
-        'floyd-pink': '#ff00ff', 
+        // Tokens semánticos controlados por variables CSS ([data-theme] en src/index.css)
+        'floyd-accent': 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+        'floyd-accent-hover': 'rgb(var(--color-accent-hover-rgb) / <alpha-value>)',
+        'floyd-accent-dark': 'rgb(var(--color-accent-dark-rgb) / <alpha-value>)',
         // Un negro no absoluto para suavizar (opcional, o usa black directo)
         'floyd-dark': '#050505',
       },
       dropShadow: {
-        // El secreto del neón: múltiples capas de sombra
+        // Múltiples capas de sombra adaptables al tema activo
         'neon': [
-          '0 0 5px #ff00ff',
-          '0 0 20px #ff00ff',
-          '0 0 40px #ff00ff', 
-        ]
+          '0 0 5px rgb(var(--color-accent-rgb) / var(--glow-neon-1))',
+          '0 0 20px rgb(var(--color-accent-rgb) / var(--glow-neon-2))',
+          '0 0 40px rgb(var(--color-accent-rgb) / var(--glow-neon-3))',
+        ],
       },
       fontFamily: {
         // Puedes importar una fuente tipo "Montserrat" o "Orbitron" en tu index.css
